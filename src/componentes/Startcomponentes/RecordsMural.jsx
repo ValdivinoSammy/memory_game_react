@@ -19,10 +19,6 @@ function RecordsMural(props) {
     function fecharExplicando() {
         setExplicando(false);
     }
-    
-     function fecharAltApelido() {
-        setAltApelido(false);
-    }
 
     function salvandoApelido() {
         let i = document.getElementById("user-name").value;

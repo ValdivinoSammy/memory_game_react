@@ -10,6 +10,7 @@ export function FlipProvider(props) {
     const [cards, setCards] = useState([]);
     const [cardCriado, setCardCriado] = useState(false);
     const [modoHard, setModoHard] = useState(false);
+    const [previa, setPrevia] = useState("");
 
     let recordgrid20 = modoHard? "recordgrid20Hard":"recordgrid20";
     let recordgrid30 = modoHard? "recordgrid30Hard":"recordgrid30";
@@ -25,13 +26,26 @@ export function FlipProvider(props) {
 
     useEffect(() => {
         if (cardCriado) {
+            setPrevia(modoHard? "": "mostrando");
             setWhatCanvaShow("Gaming");
             setBtnBack(true);
             setCardCriado(false);
         }
     }, [cardCriado])
 
+    useEffect(() => {
+        if (whatCanvaShow !== "Gaming" || !previa) return;
+
+        const tempo = setTimeout(() => {
+            setPrevia(previa === "mostrando"? "virando": "");
+        }, previa === "mostrando"? 3000: 600);
+
+        return () => clearTimeout(tempo);
+    }, [whatCanvaShow, previa])
+
     function cardFlip(card) {
+        if (previa) return;
+
         if (jogo.setCard(card.id)) {
             if (jogo.secondCard) {
                 if (jogo.checkMatch()) {
@@ -88,12 +102,13 @@ export function FlipProvider(props) {
         jogo.clearCards();
         jogo.moves = 0;
         setCards(jogo.createCards());
+        setPrevia(modoHard? "": "mostrando");
         setWhatCanvaShow("Gaming");
         setBtnBack(true);
     }
 
     return (
-        <FlipContext.Provider value={{ cardFlip, restart, cards, setCards, gridEscolhida, setGridEscolhida, whatCanvaShow, setWhatCanvaShow, btnBack, setBtnBack, modoHard, setModoHard }} >
+        <FlipContext.Provider value={{ cardFlip, restart, cards, setCards, gridEscolhida, setGridEscolhida, whatCanvaShow, setWhatCanvaShow, btnBack, setBtnBack, modoHard, setModoHard, previa }} >
             {props.children}
         </FlipContext.Provider>
     )
