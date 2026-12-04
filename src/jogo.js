@@ -1,35 +1,17 @@
 let jogo = {
 
-    imagens20: [
-        "assets/imagens/Hunt.webp",
-        "assets/imagens/Nihility.webp",
-        "assets/imagens/Harmony.webp",
-        "assets/imagens/Remembrance.webp",
-        "assets/imagens/Preservation.webp",
-        "assets/imagens/Erudition.webp",
-        "assets/imagens/Destruction.webp",
-        "assets/imagens/Elation.webp",
-        "assets/imagens/Abundance.webp",
-        "assets/imagens/Voracity.webp",
+    packs: [
+        [
+            "01_gato", "02_cachorro", "03_coelho", "14_pinguim", "13_sapo",
+            "06_panda", "07_leao", "08_elefante", "09_macaco", "10_porco",
+            "11_vaca", "12_ovelha", "05_urso", "04_raposa", "15_coruja",
+        ].map(nome => `assets/animais_soft_pastel_pixel_art/${nome}.png`),
+        [
+            "01_morango", "02_maca", "03_banana", "04_uva", "05_melancia",
+            "06_abacaxi", "07_laranja", "08_pera", "09_cereja", "10_kiwi",
+            "11_pessego", "12_manga", "13_limao", "14_mirtilo", "15_coco",
+        ].map(nome => `assets/frutas_soft_pastel_pixel_art/${nome}.png`),
     ],
-    imagens30: [
-        "assets/imagens/Hunt.webp",
-        "assets/imagens/Nihility.webp",
-        "assets/imagens/Harmony.webp",
-        "assets/imagens/Remembrance.webp",
-        "assets/imagens/Preservation.webp",
-        "assets/imagens/Erudition.webp",
-        "assets/imagens/Destruction.webp",
-        "assets/imagens/Elation.webp",
-        "assets/imagens/Abundance.webp",
-        "assets/imagens/Wind.webp",
-        "assets/imagens/Fire.webp",
-        "assets/imagens/Lightning.webp",
-        "assets/imagens/Ice.webp",
-        "assets/imagens/Imaginary.webp",
-        "assets/imagens/Quantum.webp",
-    ],
-
 
     tamanhoDaGrid: null,
     lockMode: false,
@@ -88,22 +70,13 @@ let jogo = {
 
 
     createCards: function () {
-        this.cards = [];
-        if (this.tamanhoDaGrid === 20) {
-            this.imagens20.forEach((tech) => {
-                this.cards.push(this.createPair(tech));
-            })
-            this.cards = this.cards.flatMap(pair => pair);
-            this.shuffleCards();
-            return this.cards;
-        } else {
-            this.imagens30.forEach((tech) => {
-                this.cards.push(this.createPair(tech));
-            })
-            this.cards = this.cards.flatMap(pair => pair);
-            this.shuffleCards();
-            return this.cards;
-        }
+        const pack = this.packs[Math.floor(Math.random() * this.packs.length)];
+        const quantidade = this.tamanhoDaGrid === 20 ? 10 : 15;
+        const imagens = pack.slice(0, quantidade);
+
+        this.cards = imagens.flatMap(imagem => this.createPair(imagem));
+        this.shuffleCards();
+        return this.cards;
     },
 
     createPair: function (tech) {
