@@ -266,9 +266,10 @@ body {
     top: 5px;
     left: 5px;
 
+    display: grid;
+    place-items: center;
+
     padding: 5px 10px;
-    font-size: 20px;
-    font-weight: 700;
     color: white;
 
     border-radius: 12px;
@@ -480,6 +481,9 @@ body {
 }
 }
 @media screen and (max-width: 449px){
+#container {
+    gap: 10px 5px;
+}
 
 .gridTemplate20cards{
     grid-template-rows: auto auto auto auto auto;
