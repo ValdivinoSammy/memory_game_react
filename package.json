@@ -8,14 +8,19 @@
     "build": "vite build",
     "build:windows": "vite build --mode windows --outDir dist-windows",
     "package:windows": "tauri build",
+    "build:android": "vite build --mode android --outDir dist-android",
+    "sync:android": "npm run build:android && cap sync android",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.3",
     "@eslint/js": "^10.0.1",
     "@tauri-apps/cli": "2.13.0",
     "@types/react": "^19.3.0",

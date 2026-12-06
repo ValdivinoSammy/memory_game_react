@@ -9,7 +9,7 @@ import { resolve } from 'node:path'
 export default defineConfig(({ mode }) => ({
   plugins: [react(), {
     name: 'cache-offline',
-    apply: (_, { command, mode }) => command === 'build' && mode !== 'windows',
+    apply: (_, { command, mode }) => command === 'build' && !['windows', 'android'].includes(mode),
     async writeBundle({ dir }) {
       const files = (await readdir(dir, { recursive: true, withFileTypes: true }))
         .filter(file => file.isFile())
@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => ({
         .replace('"__ARQUIVOS__"', JSON.stringify(files)))
     },
   }],
-  base: mode === 'windows' ? './' : '/memory_game_react/',
+  base: ['windows', 'android'].includes(mode) ? './' : '/memory_game_react/',
   server: {
     watch: {
       usePolling: true,

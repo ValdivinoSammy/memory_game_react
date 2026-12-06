@@ -177,12 +177,31 @@
     padding: 8px 0 11px;
 }
 
-.menu-download .arcade-download {
-    display: grid;
-    grid-auto-flow: column;
-    place-content: center;
-    gap: 6px;
+.menu-download > button {
     min-height: 34px;
+}
+
+.menu-dialog-download {
+    text-align: center;
+}
+
+.menu-dialog-download h2 {
+    color: #ffe393;
+    font-family: monospace;
+    text-transform: uppercase;
+}
+
+.menu-download-opcoes {
+    display: grid;
+    gap: 9px;
+    margin-block: 14px;
+}
+
+.menu-download-opcoes .arcade-download {
+    display: grid;
+    place-content: center;
+    gap: 3px;
+    min-height: 48px;
     text-decoration: none;
 }
 
@@ -293,7 +312,7 @@
     .menu-recordes { gap: 5px; }
     .menu-base { margin-block: 5px 9px; }
     .menu-download { padding: 2px 0 3px; }
-    .menu-download .arcade-download { min-height: 31px; }
+    .menu-download > button { min-height: 31px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

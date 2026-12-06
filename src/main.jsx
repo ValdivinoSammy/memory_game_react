@@ -4,7 +4,7 @@ import { FlipProvider } from './context/FlipContext.jsx'
 import './index.css'
 import App from './App.jsx'
 
-if (import.meta.env.PROD && import.meta.env.MODE !== 'windows' && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && !['windows', 'android'].includes(import.meta.env.MODE) && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(console.error)
 }
 
