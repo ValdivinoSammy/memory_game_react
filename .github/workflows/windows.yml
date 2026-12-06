@@ -30,7 +30,21 @@ jobs:
           $pasta = Join-Path $env:RUNNER_TEMP 'JogoDaMemoriaTeste'
           $teste = Start-Process -FilePath $installer[0].FullName -ArgumentList "/S /D=$pasta" -Wait -PassThru -WindowStyle Hidden
           if ($teste.ExitCode -ne 0) { throw "Falha na instalação: $($teste.ExitCode)" }
-          node scripts/test-windows.mjs (Join-Path $pasta 'jogo-da-memoria.exe')
+          $jogo = Start-Process -FilePath (Join-Path $pasta 'jogo-da-memoria.exe') -PassThru
+          try {
+            for ($i = 0; $i -lt 80; $i++) {
+              $jogo.Refresh()
+              if ($jogo.HasExited) { throw "O jogo encerrou com código $($jogo.ExitCode)." }
+              if ($jogo.MainWindowHandle -ne 0 -and $jogo.MainWindowTitle -like 'Jogo da Mem*') { break }
+              Start-Sleep -Milliseconds 250
+            }
+            if ($jogo.MainWindowHandle -eq 0 -or $jogo.MainWindowTitle -notlike 'Jogo da Mem*') {
+              throw "O jogo instalado não abriu a janela esperada."
+            }
+            Write-Output "Janela do jogo instalado aberta: $($jogo.MainWindowTitle)"
+          } finally {
+            if (!$jogo.HasExited) { Stop-Process -Id $jogo.Id }
+          }
       - name: Publicar a release
         shell: pwsh
         env:
