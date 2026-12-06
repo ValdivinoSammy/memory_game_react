@@ -6,7 +6,7 @@ import { somDeBotao, somDoInterruptor } from "../sons";
 import "./Start.css";
 
 const instaladorWindows = "https://github.com/ValdivinoSammy/memory_game_react/releases/latest/download/Jogo-da-Memoria-Windows-x64.exe";
-const instaladorAndroid = "https://github.com/ValdivinoSammy/memory_game_react/releases/download/android-v0.1.1/Jogo-da-Memoria-Android.apk";
+const instaladorAndroid = "https://github.com/ValdivinoSammy/memory_game_react/releases/download/android-v0.1.2/Jogo-da-Memoria-Android.apk";
 
 function Start() {
     const {setGridEscolhida, modoHard, setModoHard} = useContext(FlipContext);
