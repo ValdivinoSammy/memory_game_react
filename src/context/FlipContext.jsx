@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import jogo from "../jogo";
+import { somDeVitoria } from "../sons";
 
 export const FlipContext = createContext();
 
@@ -52,6 +53,7 @@ export function FlipProvider(props) {
                     jogo.clearCards();
                     if (jogo.checkGameOver()) {
                         // WinScream
+                        somDeVitoria();
                         setBtnBack(false);
                         if (jogo.tamanhoDaGrid === 20) {
                             let record = Number(localStorage.getItem(recordgrid20))

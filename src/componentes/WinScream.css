@@ -1,0 +1,97 @@
+.arcade .vitoria-monitor {
+    width: min(100%, 630px);
+}
+
+.vitoria-tela {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: clamp(12px, 4dvh, 32px) 12px;
+    text-align: center;
+    font-family: monospace;
+}
+
+.vitoria-trofeu {
+    width: clamp(48px, 12dvh, 76px);
+    aspect-ratio: 1;
+    background: linear-gradient(#ffe697 0 25%, #ffcf64 25% 56%, #e99753 56% 100%);
+    clip-path: polygon(
+        22% 5%, 78% 5%, 78% 16%, 96% 16%, 96% 39%, 89% 39%, 89% 49%,
+        76% 49%, 76% 57%, 67% 57%, 67% 65%, 56% 65%, 56% 80%, 68% 80%,
+        68% 89%, 79% 89%, 79% 98%, 21% 98%, 21% 89%, 32% 89%, 32% 80%,
+        44% 80%, 44% 65%, 33% 65%, 33% 57%, 24% 57%, 24% 49%, 11% 49%,
+        11% 39%, 4% 39%, 4% 16%, 22% 16%
+    );
+}
+
+.vitoria-tela h2 {
+    color: #ffe293;
+    font-size: clamp(1.5rem, 5.4vw, 2.75rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-shadow: 0 3px #623d65;
+}
+
+.vitoria-tela > p {
+    color: #eee0fc;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+}
+
+.vitoria-pontuacao {
+    width: min(100%, 370px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 6px;
+}
+
+.vitoria-pontuacao div {
+    display: grid;
+    gap: 5px;
+    padding: 8px 3px;
+    border: 1px solid #69568b;
+    border-radius: 4px;
+    background: #252042;
+}
+
+.vitoria-pontuacao dt {
+    font-size: clamp(.65rem, 3vw, .85rem);
+    text-transform: uppercase;
+    color: #e0c7f8;
+}
+
+.vitoria-pontuacao dd {
+    color: #a9deff;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-weight: 700;
+}
+
+.vitoria-acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.vitoria-acoes button {
+    min-height: 48px;
+    background: #8dcaf7;
+    border-top-color: #d6f0ff;
+    border-right-color: #507fad;
+    border-bottom-color: #446894;
+}
+
+.vitoria-acoes button:first-child {
+    background: #ffda7b;
+    border-top-color: #fff3c7;
+    border-right-color: #c68a44;
+    border-bottom-color: #a97644;
+}
+
+.vitoria-base {
+    width: 64px;
+    height: 10px;
+    margin: 14px auto 17px;
+}

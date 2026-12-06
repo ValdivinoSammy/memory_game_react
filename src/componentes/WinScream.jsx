@@ -1,22 +1,35 @@
 import { useContext } from "react";
 import { FlipContext } from "../context/FlipContext.jsx";
 import jogo from "../jogo";
+import "./WinScream.css";
 
-function WinScream(props) {
+function WinScream() {
     const {setWhatCanvaShow , restart, modoHard} = useContext(FlipContext);
-    let recordgrid20 = modoHard? "recordgrid20Hard":"recordgrid20";
-    let recordgrid30 = modoHard? "recordgrid30Hard":"recordgrid30";
-    let record;
-    jogo.tamanhoDaGrid === 20? record = localStorage.getItem(recordgrid20): record = localStorage.getItem(recordgrid30);
+    const record = localStorage.getItem(`recordgrid${jogo.tamanhoDaGrid}${modoHard ? "Hard" : ""}`);
 
     return (
-        <div className="winDiv">
-            <h1>Parabéns, você venceu o Jogo.</h1>
-            <p>Recorde de movimentos: {record} </p>
-            <p>Movimentos realizados: {jogo.moves} </p>
-            <div className="reset" onClick={()=> restart()} >Restart</div>
-            <div className="reset" onClick={()=> setWhatCanvaShow("Start")} >Tela inicial</div>
-        </div>
+        <main className="arcade arcade-teclas">
+            <div className="arcade-monitor vitoria-monitor">
+                <header className="arcade-topo">
+                    <h1>Jogo da Memória</h1>
+                    <span className="arcade-led" aria-hidden="true" />
+                </header>
+                <section className="arcade-tela vitoria-tela" aria-labelledby="titulo-vitoria">
+                    <div className="vitoria-trofeu" aria-hidden="true" />
+                    <h2 id="titulo-vitoria">Você venceu!</h2>
+                    <p>{jogo.tamanhoDaGrid} cartas · {modoHard ? "Hard" : "Normal"}</p>
+                    <dl className="vitoria-pontuacao">
+                        <div><dt>Movimentos</dt><dd>{jogo.moves}</dd></div>
+                        <div><dt>Recorde</dt><dd>{record ?? "—"}</dd></div>
+                    </dl>
+                </section>
+                <div className="vitoria-acoes">
+                    <button type="button" onClick={restart}>Jogar de novo</button>
+                    <button type="button" onClick={()=> setWhatCanvaShow("Start")}>Tela inicial</button>
+                </div>
+                <div className="vitoria-base arcade-respiradouro" aria-hidden="true" />
+            </div>
+        </main>
     )
 }
 

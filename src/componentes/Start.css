@@ -1,0 +1,280 @@
+.menu-arcade .arcade-monitor {
+    width: min(100%, 760px);
+}
+
+.menu-layout {
+    display: grid;
+    gap: 12px;
+}
+
+.menu-layout h2 {
+    margin: 0;
+    font-size: clamp(1rem, 3.8vw, 1.2rem);
+    line-height: 1.2;
+}
+
+.menu-jogar {
+    display: grid;
+    align-content: center;
+    gap: 18px;
+    padding: clamp(12px, 3vw, 23px);
+    color: #fff0c7;
+}
+
+.menu-tamanhos,
+.menu-recordes-tamanhos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.menu-tamanhos button {
+    min-height: 64px;
+    display: grid;
+    place-content: center;
+    gap: 2px;
+    background: #ffda7b;
+    border-top-color: #fff3c7;
+    border-right-color: #c68a44;
+    border-bottom-color: #a97644;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+}
+
+.menu-tamanhos button:nth-child(2) {
+    background: #8dcaf7;
+    border-top-color: #d6f0ff;
+    border-right-color: #507fad;
+    border-bottom-color: #446894;
+}
+
+.menu-tamanhos strong {
+    font: 900 1.6rem/1 monospace;
+    letter-spacing: 0;
+}
+
+.menu-arcade .menu-hard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 43px;
+    padding: 4px 8px 4px 12px;
+    background: #3d2f5c;
+    color: #fff0c7;
+    border-top-color: #8975b5;
+    border-bottom-color: #211632;
+}
+
+.menu-alavanca {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    width: 66px;
+    height: 25px;
+    padding: 0 6px;
+    border: 2px solid #211733;
+    border-radius: 3px;
+    background: #231b36;
+    color: #e5d7f6;
+    font: 700 .67rem monospace;
+}
+
+.menu-alavanca::before {
+    content: "";
+    position: absolute;
+    inset: 2px auto 2px 2px;
+    width: 22px;
+    background: repeating-linear-gradient(90deg, #baa0db 0 3px, #e0c9fa 3px 6px);
+    box-shadow: inset 0 -3px #8069a4;
+    transition: transform 140ms ease-out;
+}
+
+.menu-hard[aria-checked="true"] .menu-alavanca {
+    justify-content: start;
+    background: #1f453e;
+    color: #d0f7b2;
+}
+
+.menu-hard[aria-checked="true"] .menu-alavanca::before {
+    background: repeating-linear-gradient(90deg, #81ca9f 0 3px, #b3e8ab 3px 6px);
+    box-shadow: inset 0 -3px #4a9b76;
+    transform: translateX(36px);
+}
+
+.menu-recordes {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px;
+    border: 2px solid #513d70;
+    border-radius: 12px;
+    background: #bcaae2;
+    color: #2d2045;
+    box-shadow: inset 0 2px #e4cef8;
+}
+
+.menu-recordes-topo,
+.menu-pontuacoes div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.menu-recordes-topo button {
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+}
+
+.menu-recordes-tamanhos [aria-pressed="true"] {
+    background: #544176;
+    color: #fff0c7;
+    border-top-color: #33224f;
+    border-bottom-color: #412e5e;
+    box-shadow: inset 0 2px #302240;
+}
+
+.menu-pontuacoes {
+    display: grid;
+    gap: 5px;
+    padding: 9px;
+    border-radius: 5px;
+    background: #32264b;
+    color: #fff0c7;
+    font: 700 .8rem/1.35 monospace;
+}
+
+.menu-arcade .menu-apelido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    text-align: left;
+}
+
+.menu-apelido span:first-child {
+    overflow-wrap: anywhere;
+}
+
+.menu-apelido span:last-child {
+    color: #543e77;
+}
+
+.menu-base {
+    width: 64px;
+    height: 10px;
+    margin: 14px auto 18px;
+}
+
+.menu-dialog {
+    margin: auto;
+    width: min(480px, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    padding: 18px;
+    border: 3px solid #6b5292;
+    border-radius: 12px;
+    background: #221a38;
+    color: #fff0c7;
+}
+
+.menu-dialog::backdrop {
+    background: #100b27c9;
+}
+
+.menu-dialog form,
+.explicando,
+.sobre-div {
+    display: grid;
+    gap: 12px;
+    margin-block: 12px;
+}
+
+.explicando p {
+    margin-top: 5px;
+    line-height: 1.55;
+}
+
+.menu-dialog[open]:has(.explicando) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: 12px;
+    overflow: hidden;
+    text-align: center;
+    font: .875rem/1.5 monospace;
+}
+
+.menu-dialog .explicando {
+    overflow-y: auto;
+    scrollbar-width: none;
+    margin: 0;
+}
+
+.menu-dialog .explicando::-webkit-scrollbar {
+    display: none;
+}
+
+.explicando h2,
+.explicando h3 {
+    color: #ffe393;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.menu-dialog input {
+    min-height: 40px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #9e81c3;
+    border-radius: 4px;
+    background: #f8efff;
+    color: #2d2045;
+    font: inherit;
+}
+
+.menu-dialog-botoes {
+    display: flex;
+    justify-content: end;
+    gap: 8px;
+}
+
+@media (max-width: 560px) {
+    .menu-layout { gap: 8px; }
+    .menu-jogar { gap: 12px; }
+    .menu-base { margin-block: 10px 14px; }
+}
+
+@media (min-width: 561px) {
+    .menu-jogar { padding: 22px 28px; }
+    .menu-tamanhos button { min-height: 82px; }
+    .menu-tamanhos strong { font-size: 2rem; }
+    .menu-recordes { padding: 14px; gap: 10px; }
+}
+
+@media (min-width: 561px) and (max-height: 680px) {
+    .menu-arcade { padding-block: 10px 16px; }
+    .menu-layout { gap: 8px; }
+    .menu-arcade .arcade-monitor { padding-top: 6px; }
+    .menu-arcade .arcade-topo { min-height: 36px; margin-bottom: 4px; }
+    .menu-jogar { gap: 9px; padding-block: 10px; }
+    .menu-tamanhos button { min-height: clamp(48px, 10dvh, 68px); }
+    .menu-tamanhos strong { font-size: 1.5rem; }
+    .menu-recordes { padding-block: 8px; gap: 6px; }
+    .menu-base { margin-block: 8px 12px; }
+}
+
+@media (min-width: 561px) and (max-height: 530px) {
+    .menu-arcade { padding-block: 5px 10px; }
+    .menu-jogar { padding-block: 7px; }
+    .menu-recordes { gap: 5px; }
+    .menu-base { margin-block: 5px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-alavanca::before { transition: none; }
+}
