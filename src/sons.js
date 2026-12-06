@@ -26,7 +26,7 @@ function tocarNota(contexto, destino, frequencia, inicio, duracao, intensidade) 
     nota.stop(fim);
 }
 
-function tocarNotas(notas, intensidade = 0.075) {
+function tocarNotas(notas, intensidade = 0.3) {
     const contexto = obterAudio();
     if (!contexto) return;
 
@@ -43,7 +43,7 @@ function tocarNotas(notas, intensidade = 0.075) {
 }
 
 export function somDeBotao() {
-    tocarNotas([[620, 0.032], [370, 0.035]], 0.042);
+    tocarNotas([[620, 0.032], [370, 0.035]], 0.168);
 }
 
 export function somDoInterruptor(ligado) {
@@ -80,10 +80,10 @@ export function iniciarTrilha() {
 
         while (proximaNota < agora + 0.15) {
             if (melodia[passo]) {
-                tocarNota(contexto, volume, melodia[passo], proximaNota, 0.22, 0.018);
+                tocarNota(contexto, volume, melodia[passo], proximaNota, 0.22, 0.072);
             }
             if (passo % 4 === 0) {
-                tocarNota(contexto, volume, baixo[Math.floor(passo / 8)], proximaNota, 0.52, 0.023);
+                tocarNota(contexto, volume, baixo[Math.floor(passo / 8)], proximaNota, 0.52, 0.092);
             }
             passo = (passo + 1) % melodia.length;
             proximaNota += pulso;
