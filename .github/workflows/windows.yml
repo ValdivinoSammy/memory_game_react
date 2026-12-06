@@ -1,0 +1,39 @@
+name: Instalador do Windows
+
+on:
+  push:
+    tags: ['windows-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Preparar Rust
+        run: rustup default stable-msvc
+      - run: npm ci
+      - run: npm run package:windows
+      - name: Instalar e testar o jogo
+        shell: pwsh
+        run: |
+          $installer = @(Get-ChildItem src-tauri/target/release/bundle/nsis -Filter '*-setup.exe')
+          if ($installer.Count -ne 1) { throw "Esperado um instalador NSIS." }
+          Copy-Item -LiteralPath $installer[0].FullName -Destination Jogo-da-Memoria-Windows-x64.exe
+          $pasta = Join-Path $env:RUNNER_TEMP 'JogoDaMemoriaTeste'
+          $teste = Start-Process -FilePath $installer[0].FullName -ArgumentList "/S /D=$pasta" -Wait -PassThru -WindowStyle Hidden
+          if ($teste.ExitCode -ne 0) { throw "Falha na instalação: $($teste.ExitCode)" }
+          node scripts/test-windows.mjs (Join-Path $pasta 'jogo-da-memoria.exe')
+      - name: Publicar a release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME Jogo-da-Memoria-Windows-x64.exe --verify-tag --latest --title "Jogo da Memória para Windows (${env:GITHUB_REF_NAME})" --notes "Instalador para Windows 64 bits. O jogo funciona offline após a instalação."

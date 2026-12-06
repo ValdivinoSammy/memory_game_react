@@ -6,10 +6,10 @@ import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), {
     name: 'cache-offline',
-    apply: 'build',
+    apply: (_, { command, mode }) => command === 'build' && mode !== 'windows',
     async writeBundle({ dir }) {
       const files = (await readdir(dir, { recursive: true, withFileTypes: true }))
         .filter(file => file.isFile())
@@ -27,10 +27,10 @@ export default defineConfig({
         .replace('"__ARQUIVOS__"', JSON.stringify(files)))
     },
   }],
-  base: '/memory_game_react/',
+  base: mode === 'windows' ? './' : '/memory_game_react/',
   server: {
     watch: {
       usePolling: true,
     },
   },
-})
+}))
