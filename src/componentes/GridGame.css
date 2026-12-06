@@ -252,7 +252,7 @@ body:has(.arcade) {
     .arcade-base { min-height: 58px; }
 }
 
-:where(.arcade-teclas) button {
+:where(.arcade-teclas) :is(button, .arcade-download) {
     min-height: 40px;
     padding: 6px 10px;
     border: 2px solid #412e5e;
@@ -268,16 +268,16 @@ body:has(.arcade) {
     cursor: pointer;
 }
 
-:where(.arcade-teclas) button:hover {
+:where(.arcade-teclas) :is(button, .arcade-download):hover {
     filter: brightness(1.08);
 }
 
-:where(.arcade-teclas) button:active {
+:where(.arcade-teclas) :is(button, .arcade-download):active {
     transform: translateY(3px);
     box-shadow: 0 0 0 #2d204f, inset 0 2px #2f20454a;
 }
 
-:where(.arcade-teclas) :is(button, input):focus-visible {
+:where(.arcade-teclas) :is(button, input, .arcade-download):focus-visible {
     outline: 3px solid #68d3ff;
     outline-offset: 2px;
 }

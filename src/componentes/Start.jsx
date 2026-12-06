@@ -2,8 +2,10 @@ import { useContext } from "react";
 import { FlipContext } from "../context/FlipContext.jsx";
 import RecordsMural from "./Startcomponentes/RecordsMural.jsx";
 import jogo from "../jogo";
-import { somDoInterruptor } from "../sons";
+import { somDeBotao, somDoInterruptor } from "../sons";
 import "./Start.css";
+
+const instaladorWindows = "https://github.com/ValdivinoSammy/memory_game_react/releases/latest/download/Jogo-da-Memoria-Windows-x64.exe";
 
 function Start() {
     const {setGridEscolhida, modoHard, setModoHard} = useContext(FlipContext);
@@ -40,7 +42,15 @@ function Start() {
                     </section>
                     <RecordsMural />
                 </div>
-                <div className="menu-base arcade-respiradouro" aria-hidden="true" />
+                {import.meta.env.MODE === "windows" ? (
+                    <div className="menu-base arcade-respiradouro" aria-hidden="true" />
+                ) : (
+                    <div className="menu-download">
+                        <a className="arcade-download" href={instaladorWindows} onClick={somDeBotao}>
+                            Baixar para Windows <span>(64 bits)</span>
+                        </a>
+                    </div>
+                )}
             </div>
         </main>
     )

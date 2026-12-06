@@ -171,6 +171,25 @@
     margin: 14px auto 18px;
 }
 
+.menu-download {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 11px;
+}
+
+.menu-download .arcade-download {
+    display: grid;
+    grid-auto-flow: column;
+    place-content: center;
+    gap: 6px;
+    min-height: 34px;
+    text-decoration: none;
+}
+
+.arcade-download span {
+    color: #543e77;
+}
+
 .menu-dialog {
     margin: auto;
     width: min(480px, calc(100% - 24px));
@@ -257,7 +276,7 @@
 }
 
 @media (min-width: 561px) and (max-height: 680px) {
-    .menu-arcade { padding-block: 10px 16px; }
+    .arcade.menu-arcade { padding-block: 10px 16px; }
     .menu-layout { gap: 8px; }
     .menu-arcade .arcade-monitor { padding-top: 6px; }
     .menu-arcade .arcade-topo { min-height: 36px; margin-bottom: 4px; }
@@ -269,10 +288,12 @@
 }
 
 @media (min-width: 561px) and (max-height: 530px) {
-    .menu-arcade { padding-block: 5px 10px; }
+    .arcade.menu-arcade { padding-block: 5px 10px; }
     .menu-jogar { padding-block: 7px; }
     .menu-recordes { gap: 5px; }
     .menu-base { margin-block: 5px 9px; }
+    .menu-download { padding: 2px 0 3px; }
+    .menu-download .arcade-download { min-height: 31px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
