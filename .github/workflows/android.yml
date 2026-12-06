@@ -46,7 +46,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -no-audio
-          script: python3 scripts/test-android.py
+          script: node scripts/test-android.mjs
       - name: Publicar APK de teste
         env:
           GH_TOKEN: ${{ github.token }}
