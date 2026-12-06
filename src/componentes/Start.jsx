@@ -54,7 +54,7 @@ function Start() {
                             <h2 id="titulo-download">Downloads</h2>
                             <div className="menu-download-opcoes">
                                 <a className="arcade-download" href={instaladorWindows} onClick={somDeBotao}>Baixar para Windows <span>64 bits</span></a>
-                                <a className="arcade-download" href={instaladorAndroid} onClick={somDeBotao}>Baixar para Android <span>APK de teste</span></a>
+                                <a className="arcade-download" href={instaladorAndroid} onClick={somDeBotao}>Baixar para Android <span>APK</span></a>
                             </div>
                             <button type="button" onClick={() => downloads.current.close()}>Fechar</button>
                         </dialog>
