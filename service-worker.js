@@ -4,6 +4,7 @@ const escopo = self.registration.scope
 const prefixo = `jogo-da-memoria:${escopo}:`
 const cacheAtual = prefixo + versao
 const pagina = new URL('index.html', escopo).href
+const caminhosDeEntrada = [new URL(escopo).pathname, new URL(pagina).pathname]
 
 self.addEventListener('install', evento => {
     evento.waitUntil((async () => {
@@ -29,9 +30,17 @@ self.addEventListener('fetch', evento => {
 
     evento.respondWith((async () => {
         const cache = await caches.open(cacheAtual)
-        const url = new URL(request.url)
-        const inicio = url.pathname === new URL(escopo).pathname || url.pathname === new URL(pagina).pathname
-        const resposta = await cache.match(request.mode === 'navigate' && inicio ? pagina : request)
+        if (request.mode === 'navigate' && caminhosDeEntrada.includes(new URL(request.url).pathname)) {
+            try {
+                const resposta = await fetch(request, { cache: 'no-cache' })
+                if (resposta.ok) return resposta
+                return (await cache.match(pagina)) || resposta
+            } catch {
+                return (await cache.match(pagina)) || Response.error()
+            }
+        }
+
+        const resposta = await cache.match(request)
         return resposta || fetch(request)
     })())
 })
